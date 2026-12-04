@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AEROLENS: Intelligent Aerial Sensing and Autonomous 3D Recon-
+struction for Data-Driven Infrastructure Decision">
+<meta name="keywords" content="DECOR project">
+<title>AEROLENS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+<!-- plotting -->
+<style>
+  .terrain-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 28px;
+    border: 1px solid #dce3ed;
+    border-radius: 16px;
+    background: #f8fafc;
+    font-family: system-ui, sans-serif;
+  }
+
+  .terrain-section h2 {
+    margin-top: 0;
+    color: #172a46;
+    font-size: 1.8rem;
+  }
+
+  .terrain-description {
+    color: #526174;
+    line-height: 1.7;
+    max-width: 850px;
+  }
+
+  .terrain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+  }
+
+  .terrain-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #234f83;
+    color: white;
+    border: none;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .terrain-button:hover {
+    background: #16385f;
+    color: white;
+  }
+
+  .terrain-stage {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8edf4;
+    overflow: hidden;
+  }
+
+  .terrain-placeholder {
+    text-align: center;
+    padding: 32px 18px;
+    color: #526174;
+  }
+
+  .terrain-frame {
+    display: block;
+    width: 100%;
+    height: 850px;
+    border: none;
+    background: white;
+  }
+
+  @media (max-width: 768px) {
+    .terrain-section {
+      margin: 30px 12px;
+      padding: 16px;
+    }
+
+    .terrain-frame {
+      height: 650px;
+    }
+  }
+</style>
+
+</head>
+  
+<body>
+
+<nav class="navbar sticky-top navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">AEROLENS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#project">Project</a>
+        </li>
+        <!--
+        <li class="nav-item">
+          <a class="nav-link" href="#team">Team</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#publications">Publications</a>
+        </li>
+        -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<header class="p-5">
+  <div class="container text-center">
+    <img width="60%" src="images/aerolens2.jpg">
+    <br><br>
+    <h4>AEROLENS</h4>
+  </div>
+</header>
+
+
+<section id="project" class="bg-light p-5">
+<div class="container">
+<div class="row">
+	<div class="col-lg-12 mx-auto">
+	
+	<!--<h2>Project</h2>-->
+
+<p>In the context of the AEROLENS project, we propose to combine the use of lightweight unmanned aerial vehicles (UAVs) with state-of-the-art AI
+algorithms for planning, control, point cloud processing, surface detection and 3D reconstruction. The use of commercial off-the-shelf consumer electronics has several advantages: lightweight UAVs become inexpensive
+and replaceable. Moreover, their sub-250g weight minimizes regulatory compliance requirements in Switzerland, combined with low physical footprint, reduced disturbance potential and high maneuverability, enabling agile
+deployment and repeatable experimental missions.</p>
+
+<p></p>The challenge of using commercial lightweight UAVs is that we have to rely on the provided embedded
+camera and API to communicate with the robot. To address this challenge, The project proposes to exploit
+recent advances in model predictive control (MPC), computer vision, point cloud processing and AI-based 3D
+reconstruction to provide modular, fast and affordable spatial mapping solutions without modifying UAVs. An
+early prototype (see figure above showing real-world 3D reconstruction) proves the feasibility of the proposed
+approach.</p>
+
+
+<p>AEROLENS addresses practical city needs with a modular, adaptable framework tailored to admin-
+istration priorities, supporting faster and more informed decisions at lower cost. Integrating geometry-aware
+flight optimization, automated image acquisition, AI-based reconstruction, and semantic computer vision, it
+converts aerial imagery into 3D spatial information that can be easily visualized and interpreted. The associ-
+ated visualizer (see figure above as existing prototype) will be expanded to support application-specific analysis
+and numerical simulations, which can for example relate to solar and shading analysis, or infrastructure and
+environmental monitoring.</p>
+
+<p>Possible applications include:</p>
+
+<style>
+  .martigny-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .martigny-table th,
+  .martigny-table td {
+    border: 1px solid currentColor;
+    padding: 0.5em 0.75em;
+    text-align: center;
+    vertical-align: middle;
+  }
+</style>
+
+<table class="martigny-table">
+  <thead>
+    <tr>
+      <th scope="col">Application</th>
+      <th scope="col">Potential Implementation</th>
+      <th scope="col">Value for Martigny</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Evaluating photovoltaics surface potential</td>
+      <td>Model rooftops and façades; assess usable photovoltaics surface area and seasonal shading</td>
+      <td>Inform renovation and solar investment decisions</td>
+    </tr>
+    <tr>
+      <td>Mountain trail/route inspection</td>
+      <td>Survey trails for visible slope changes, obstructions, and repair needs</td>
+      <td>Support trail/road maintenance and tourist/inhabitant safety</td>
+    </tr>
+    <tr>
+      <td>Road damage and inspection</td>
+      <td>Survey road surfaces to document damage and maintenance needs</td>
+      <td>Support road maintenance and safety planning</td>
+    </tr>
+    <tr>
+      <td>Cultural heritage and tourism</td>
+      <td>Create detailed 3D models and interactive views of heritage sites and outdoor collections</td>
+      <td>Support preservation, engagement, and tourism</td>
+    </tr>
+    <tr>
+      <td>Riverbanks and environmental changes</td>
+      <td>Repeat river mapping; classify water, vegetation, sediment; detect visible changes</td>
+      <td>Support monitoring and field inspections</td>
+    </tr>
+    <tr>
+      <td>Wastewater monitoring</td>
+      <td>Analyze visible foam, aeration, surface motion, and treatment-plant structures</td>
+      <td>Support maintenance and efficiency investigations</td>
+    </tr>
+    <tr>
+      <td>Urban heat and shading</td>
+      <td>Reconstruct urban geometry and simulate sunlight under design scenarios</td>
+      <td>Manage trees, canopies, and climate adaptation</td>
+    </tr>
+    <tr>
+      <td>City infrastructure monitoring</td>
+      <td>Inspect transformer exteriors, selected lines, vegetation, and drainage</td>
+      <td>Flag visible concerns for targeted inspections</td>
+    </tr>
+  </tbody>
+</table>
+
+	</div>
+</div>
+</div>
+</section>
+
+
+
+
+	
+
+
+<!-- Two Point Clouds Side by Side (js) -->
+
+<section class="terrain-section" id="reconstruction">
+
+  <h2>3D Terrain Reconstruction — ODM vs. VGGT-Ω</h2>
+
+  <p class="terrain-description">
+    We investigate UAV-based 3D terrain reconstruction using
+    classical photogrammetry (OpenDroneMap) and neural
+    reconstruction (VGGT-Ω).
+
+    The interactive visualization below displays two
+    independently reconstructed point clouds, approximately
+    aligned using PCA and Iterative Closest Point (ICP).
+
+    Explore the terrain, switch between the reconstructions,
+    and compare their geometric coverage.
+  </p>
+
+  <div class="terrain-controls">
+    <a class="terrain-button"
+       href="viewer3d_examples/js/terrain_aligned.html"
+       target="_blank"
+       rel="noopener noreferrer">
+      Open full-screen viewer ↗
+    </a>
+  </div>
+
+  <div class="terrain-stage" id="terrain-stage">
+    <div class="terrain-placeholder">
+      <p>Explore the ODM and VGGT-Ω point clouds in 3D.</p>
+
+      <button
+        class="terrain-button"
+        id="load-terrain-viewer"
+        type="button">
+        Launch interactive 3D comparison
+      </button>
+    </div>
+  </div>
+
+  <p class="terrain-description">
+    Use the viewer controls to toggle individual point clouds,
+    compare them side by side, or examine their approximate
+    geometric alignment in overlay mode.
+  </p>
+
+</section>
+
+
+
+
+<section id="project" class="bg-light p-5">
+<div class="container">
+<div class="row">
+	<div class="col-lg-12 mx-auto">
+	
+	<!--<h2>Project</h2>-->
+
+
+		<style>
+		  .video-row {
+		    display: flex;
+		    flex-wrap: wrap;
+		    gap: 20px; /* Space between the two videos */
+		    justify-content: center;
+		    margin: 20px 0;
+		  }
+		
+		  .video-col {
+		    flex: 1 1 300px; /* Grow/shrink equally; stack when narrower than 300px */
+		    max-width: 100%;
+		  }
+		
+		  .video-col video {
+		    width: 100%;
+		    height: auto;
+		    border-radius: 8px; /* Optional: rounded corners */
+		    display: block;
+		  }
+		</style>
+		
+		<div class="video-row">
+		  <div class="video-col">
+		    <video controls playsinline preload="metadata">
+		      <source src="images/output_odm_short.mp4" type="video/mp4">
+		      Your browser does not support the video tag.
+		    </video>
+		  </div>
+		
+		  <div class="video-col">
+		    <video controls playsinline preload="metadata">
+		      <source src="images/output_omega_short.mp4" type="video/mp4">
+		      Your browser does not support the video tag.
+		    </video>
+		  </div>
+		</div>
+
+
+	</div>
+</div>
+</div>
+</section>
+	
+
+
+	
+<section id="team" class="p-5">
+<div class="container">
+<div class="row">
+	<div class="col-lg-12 mx-auto">
+	<h2>Team</h2>
+	<div class="container">
+	<div class="row p-3">
+		<div class="col-lg-4 text-center my-auto">
+		<a href="https://www.idiap.ch" target="_BLANK"><img src="images/IDIAP_LOGO_SQUARE.webp" class="img-fluid"></a>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-4 text-center my-auto">
+		<a href="https://www.idiap.ch" target="_BLANK"><h5 class="mb-3">Idiap Research Institute</h5></a>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-lg-4 text-center">
+		<p class="text-muted mb-0">Members:</p>
+		<p class="text-muted mb-0"><a href="https://calinon.ch/" target="_BLANK">Sylvain Calinon</a></p>
+		<p class="text-muted mb-0"><a href="" target="_BLANK">Yulia Kulagina</a></p>
+		</div>
+	</div>
+
+	</div>
+	</div>
+</div>
+</div>
+</section>
+
+	
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+<!--Script for the plot -->
+<script>
+  document.addEventListener("click", function (event) {
+
+    const button = event.target.closest("#load-terrain-viewer");
+
+    if (!button) return;
+
+    const stage = document.getElementById("terrain-stage");
+
+    if (!stage || stage.querySelector("iframe")) return;
+
+    const iframe = document.createElement("iframe");
+
+    iframe.src = "viewer3d_examples/js/terrain_aligned.html";
+    iframe.className = "terrain-frame";
+
+    iframe.title = "Interactive 3D comparison of ODM and VGGT-Omega";
+
+    iframe.loading = "eager";
+
+    stage.replaceChildren(iframe);
+
+  });
+</script>
+</body>
+</html>
