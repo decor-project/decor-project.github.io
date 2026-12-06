@@ -40,7 +40,7 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
 </head>
 <body>
   <h2>Terrain reconstruction — aligned ODM / VGGT-Ω point clouds</h2>
-  <p> Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>
+  <!--<p> Both clouds use the reference <code>*.txt.gz</code> format, registered offline using PCA and optionally trimmed ICP.</p>-->
   <div class="toolbar">
     <label><input id="showODM" type="checkbox" checked> ODM <span id="nODM"></span></label>
     <label><input id="showOmega" type="checkbox" checked> VGGT-Ω <span id="nOmega"></span></label>
@@ -55,7 +55,7 @@ of the source repository so ../../viewer3d/viewer3d.js can resolve.
   </div>
   <p class="warning" id="alignmentNote">Aligned display coordinates: both clouds have the same axes after preprocessing. Accuracy of the registration must be verified.</p>
   <div id="viewer3d"></div>
-  <p><small>Use left mouse to orbit, wheel to zoom, and right mouse to pan. For GitHub Pages, upload the four gzip files to <code>viewer3d_examples/data/</code> and this HTML to <code>viewer3d_examples/js/</code>.</small></p>
+  <p><small>Use left mouse to orbit, wheel to zoom, and right mouse to pan. <!--For GitHub Pages, upload the four gzip files to <code>viewer3d_examples/data/</code> and this HTML to <code>viewer3d_examples/js/</code>.--></small></p>
   <pre id="status" role="status" aria-live="polite">Initializing Viewer3D…</pre>
 
   <script>
