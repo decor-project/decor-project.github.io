@@ -97,15 +97,17 @@ struction for Data-Driven Infrastructure Decision">
 
 <nav class="navbar sticky-top navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#"><img src="images/aerolens-logo.png"></a>
+    <a class="navbar-brand" href="#"><img width="70%" src="images/aerolens-logo.png"></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
+        <!--
         <li class="nav-item">
           <a class="nav-link active" aria-current="page" href="#project">Project</a>
         </li>
+        --->
         <!--
         <li class="nav-item">
           <a class="nav-link" href="#team">Team</a>
@@ -123,8 +125,9 @@ struction for Data-Driven Infrastructure Decision">
 <header class="p-5">
   <div class="container text-center">
     <img width="90%" src="images/aerolens2.png">
-    <br><br>
+    <br><br><br><br>
     <h4>AEROLENS: Intelligent Aerial Sensing and Autonomous 3D Reconstruction for Data-Driven Infrastructure Decisions</h4>
+    <br>
     <h6>Principal Investigators: Sylvain Calinon and Yulia Kulagina (Idiap Research Institute)</h6>
   </div>
 </header>
@@ -283,19 +286,23 @@ environmental monitoring.</p>
 </div>
 </div>
 
-<p class="terrain-description">
-    We investigate UAV-based 3D terrain reconstruction using
-    classical photogrammetry (OpenDroneMap) and neural
-    reconstruction (VGGT-Ω).
+<p class="terrain-description">We investigate UAV-based 3D terrain reconstruction using classical photogrammetry (OpenDroneMap) and neural reconstruction (VGGT-Ω).</p>
 
-    The interactive visualization below displays two
-    independently reconstructed point clouds, approximately
-    aligned using PCA and Iterative Closest Point (ICP).
+<p class="terrain-description">The interactive visualization below displays two independently reconstructed point clouds, approximately aligned using PCA and Iterative Closest Point (ICP).</p>
 
-    Explore the terrain, switch between the reconstructions,
-    and compare their geometric coverage.
-</p>
+<p class="terrain-description">Explore the terrain, switch between the reconstructions, and compare their geometric coverage.</p>
 
+<p class="terrain-description">Use the viewer controls to toggle individual point clouds, compare them side by side, or examine their approximate geometric alignment in overlay mode.</p>
+
+<div class="terrain-controls" align="center">
+<a class="terrain-button"
+   href="viewer3d_examples/js/terrain_aligned.html"
+   target="_blank"
+   rel="noopener noreferrer">
+  Open full-screen viewer ↗
+</a>
+</div>
+  
 </section>
 	
 
@@ -304,6 +311,7 @@ environmental monitoring.</p>
 
 <!-- Two Point Clouds Side by Side (js) -->
 
+<!--
 <section class="terrain-section" id="reconstruction">
 
   <div class="terrain-controls">
@@ -328,14 +336,8 @@ environmental monitoring.</p>
     </div>
   </div>
 
-  <p class="terrain-description">
-    Use the viewer controls to toggle individual point clouds,
-    compare them side by side, or examine their approximate
-    geometric alignment in overlay mode.
-  </p>
-
 </section>
-
+-->
 
 	
 <section id="team" class="p-5">
@@ -344,7 +346,7 @@ environmental monitoring.</p>
 	<div class="col-lg-12 mx-auto">
 	<!--<h2>Team</h2>-->
 	<div class="container">
-	<div class="row p-3">
+	<div class="row">
 		<div class="col-lg-4 text-center my-auto">
 		<a href="https://www.idiap.ch" target="_BLANK"><img src="images/IDIAP_LOGO_SQUARE.webp" class="img-fluid"></a>
 		</div>
